@@ -87,13 +87,13 @@ async function checkBoard() {
     assert.ok(await page.locator(".proof-link").first().evaluate((link) => link === document.activeElement));
     for (const width of [1280, 768, 320]) {
       await page.setViewportSize({ width, height: 720 });
-      const square = await page.locator(".grid-item").evaluateAll((items) =>
+      const originalSize = await page.locator(".grid-item").evaluateAll((items) =>
         items.every((item) => {
           const rect = item.getBoundingClientRect();
-          return rect.width > 0 && Math.abs(rect.width - rect.height) < 0.1;
+          return rect.width === 100 && rect.height === 100;
         })
       );
-      assert.ok(square, "Non-square board cell at width " + width);
+      assert.ok(originalSize, "Expected 100 × 100 px cells at width " + width);
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);

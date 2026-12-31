@@ -99,13 +99,16 @@ body {
 
 /* The board scrolls inside its frame, keeping both axes in view. */
 .grid-wrapper {
-    --min-cell: 6.5rem;
-    container-type: inline-size;
-    --gap: 6px;
+    --side: 100px;
+    --gap: 5px;
     --inset: 12px;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-inline: auto;
     overflow: auto;
     max-height: max(240px, 80vh);
-    scroll-padding: clamp(var(--min-cell), 12.5vw, 9.5rem) 8px 8px clamp(var(--min-cell), 12.5vw, 9.5rem);
+    scroll-padding: calc(var(--side) + var(--gap)) 8px 8px calc(var(--side) + var(--gap));
     border: var(--inset) solid white;
     background: white;
     border-radius: 20px;
@@ -115,7 +118,6 @@ body {
 .grid-container {
     display: grid;
     --columns: calc(var(--spaces) + 1);
-    --side: max(var(--min-cell), (100cqi - var(--spaces) * var(--gap)) / var(--columns));
     width: max-content;
     grid-template-columns: repeat(var(--columns), var(--side));
     grid-auto-rows: var(--side);
@@ -293,7 +295,6 @@ body {
 
     .grid-wrapper {
         --inset: 6px;
-        --gap: 4px;
     }
 
     .main-container {
