@@ -99,14 +99,13 @@ body {
 
 /* The board scrolls inside its frame, keeping both axes in view. */
 .grid-wrapper {
-    --label-width: clamp(7rem, 15vw, 11.25rem);
-    --cell-height: clamp(4.75rem, 10vh, 6.25rem);
+    --min-cell: 6.5rem;
+    container-type: inline-size;
     --gap: 6px;
     --inset: 12px;
     overflow: auto;
     max-height: max(240px, 80vh);
-    scroll-padding: calc(var(--cell-height) + var(--gap)) 8px
-                    8px calc(var(--label-width) + var(--gap));
+    scroll-padding: clamp(var(--min-cell), 12.5vw, 9.5rem) 8px 8px clamp(var(--min-cell), 12.5vw, 9.5rem);
     border: var(--inset) solid white;
     background: white;
     border-radius: 20px;
@@ -115,9 +114,11 @@ body {
 
 .grid-container {
     display: grid;
-    min-width: max-content;
-    grid-template-columns: var(--label-width) repeat(var(--spaces), minmax(6.6rem, 1fr));
-    grid-auto-rows: var(--cell-height);
+    --columns: calc(var(--spaces) + 1);
+    --side: max(var(--min-cell), (100cqi - var(--spaces) * var(--gap)) / var(--columns));
+    width: max-content;
+    grid-template-columns: repeat(var(--columns), var(--side));
+    grid-auto-rows: var(--side);
     gap: var(--gap);
 }
 
@@ -146,7 +147,18 @@ body {
 
 .col-header {
     top: 0;
-    font-size: 1.05rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.col-header math {
+    font-family: "STIX Two Math", "Cambria Math", "STIXGeneral", math;
+    font-weight: normal;
+    font-size: 1.65rem;
+}
+
+.col-header mjx-container {
+    font-size: 1.55rem !important;
 }
 
 .row-header {
@@ -168,50 +180,60 @@ body {
     font-size: 0.9rem;
 }
 
+.grid-item:has(.card), .card {
+    perspective: 1000px;
+}
+
+.card::before, .back {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border-radius: inherit;
+    backface-visibility: hidden;
+    transition: transform 0.35s, visibility 0.35s;
+}
+
 .card {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     padding: 0;
     border: 0;
     border-radius: inherit;
     background: transparent;
-    font: inherit;
-    font-weight: bold;
     cursor: pointer;
-    perspective: 1000px;
 }
 
-.front, .back {
-    position: absolute;
-    inset: 0;
-    box-sizing: border-box;
-    border-radius: inherit;
-    backface-visibility: hidden;
-    transition: transform 0.35s;
-}
-
-.front {
+.card::before {
+    content: "";
     background: white;
     border: 1px solid #b6c2d2;
     box-shadow: 0 2px 4px rgba(15, 23, 42, 0.1);
 }
 
-.card:hover .front {
+.card:hover::before {
     border-color: #2563eb;
     background: #eff6ff;
 }
 
-.back, .flipped .front {
+.card.flipped::before {
     transform: rotateY(180deg);
 }
 
 .back {
-    padding-bottom: 1.65rem;
+    display: grid;
+    justify-items: center;
     align-content: center;
+    gap: 14px;
+    font-weight: bold;
+    visibility: hidden;
+    transform: rotateY(-180deg);
+    pointer-events: none;
 }
 
-.flipped .back {
+.flipped + .back {
+    visibility: visible;
     transform: rotateY(0);
 }
 
@@ -231,10 +253,8 @@ body {
 }
 
 .proof-link {
-    position: absolute;
-    top: calc(50% + 2px);
-    left: 50%;
-    transform: translateX(-50%);
+    pointer-events: auto;
+    font-weight: normal;
     padding: 4px 6px 7px;
     font-size: 0.9rem;
     color: #0f172a;
@@ -255,13 +275,13 @@ body {
     outline-offset: -4px;
 }
 
-.card:focus-visible .front, .card:focus-visible .back {
+.card:focus-visible::before, .card:focus-visible + .back {
     outline: 3px solid #0f172a;
     outline-offset: -4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .front, .back {
+    .card::before, .back {
         transition: none;
     }
 }
@@ -315,16 +335,22 @@ body {
     line-height: 1.5;
 }
 
+.tutorial-inner strong {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: #172033;
+}
+
 .color-green {
-    color: #166534;
+    color: #39e75f;
 }
 
 .color-red {
-    color: #991b1b;
+    color: #ff6060;
 }
 
 .color-yellow {
-    color: #854d0e;
+    color: yellow;
 }
 
 .tutorial-inner button {

@@ -46,15 +46,16 @@ async function checkBoard() {
         }
         const file = space + "--" + property.id + ".html";
         const destination = ["proofs", space, property.id, file].join("/");
-        if (!button || button.innerText.trim() || !link?.hidden) throw new Error("Broken or exposed card " + file);
+        const back = cell.querySelector(".back");
+        if (!button || !back?.inert || !back.contains(link)) throw new Error("Broken or exposed card " + file);
         if (link.getAttribute("href") !== destination) throw new Error("Expected " + destination);
         button.click();
-        if (link.hidden || button.innerText.trim() !== outcomes[color]) throw new Error("Wrong answer for " + file);
+        if (back.inert || back.firstElementChild.textContent !== outcomes[color]) throw new Error("Wrong answer for " + file);
         link.addEventListener("click", (event) => event.preventDefault(), { once: true });
         link.click();
-        if (link.hidden) throw new Error("Following a link flipped the card");
+        if (back.inert) throw new Error("Following a link flipped the card");
         button.click();
-        if (!link.hidden) throw new Error("Proof still visible after hiding answer");
+        if (!back.inert) throw new Error("Proof still visible after hiding answer");
         links.push(link.getAttribute("href"));
         active++;
       }
@@ -84,7 +85,16 @@ async function checkBoard() {
     await page.keyboard.press("Space");
     await page.keyboard.press("Tab");
     assert.ok(await page.locator(".proof-link").first().evaluate((link) => link === document.activeElement));
-    await page.setViewportSize({ width: 320, height: 640 });
+    for (const width of [1280, 768, 320]) {
+      await page.setViewportSize({ width, height: 720 });
+      const square = await page.locator(".grid-item").evaluateAll((items) =>
+        items.every((item) => {
+          const rect = item.getBoundingClientRect();
+          return rect.width > 0 && Math.abs(rect.width - rect.height) < 0.1;
+        })
+      );
+      assert.ok(square, "Non-square board cell at width " + width);
+    }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
     console.log("Checked", columns, "spaces,", rows, "properties and", active, "active cards.");

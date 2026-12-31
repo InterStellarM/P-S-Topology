@@ -1,12 +1,12 @@
 // IDs match the existing definition and proof filenames.
 const spaces = [
   { id: "R", symbol: "ℝ", name: "Real line" },
-  { id: "R_l", symbol: "ℝₗ", name: "Sorgenfrey line" },
-  { id: "R_l**2", symbol: "ℝₗ²", name: "Sorgenfrey plane" },
+  { id: "R_l", symbol: "ℝ", subscript: "l", name: "Sorgenfrey line" },
+  { id: "R_l**2", symbol: "ℝ", subscript: "l", power: "2", name: "Sorgenfrey plane" },
   { id: "R_K", symbol: "ℝ", subscript: "K", name: "K-topology" },
-  { id: "R**w-Pro", symbol: "ℝ", topology: "Product" },
-  { id: "R**w-Uni", symbol: "ℝ", topology: "Uniform" },
-  { id: "R**w-Box", symbol: "ℝ", topology: "Box" },
+  { id: "R**w-Pro", symbol: "ℝ", power: "ω", topology: "Product" },
+  { id: "R**w-Uni", symbol: "ℝ", power: "ω", topology: "Uniform" },
+  { id: "R**w-Box", symbol: "ℝ", power: "ω", topology: "Box" },
 ];
 
 // One result per space in the order above. Gray means no proof is available.
@@ -30,24 +30,45 @@ function spaceName(space) {
   return space.name || "Real sequences, " + space.topology.toLowerCase() + " topology";
 }
 
+// MathJax typesets these headers. Native MathML also works when the CDN is offline.
+function spaceSymbol(space) {
+  const element = (tag) => document.createElementNS("http://www.w3.org/1998/Math/MathML", tag);
+  const math = element("math");
+  const base = element("mi");
+  base.setAttribute("mathvariant", "normal");
+  base.textContent = space.symbol;
+  if (!space.subscript && !space.power) {
+    math.append(base);
+    return math;
+  }
+
+  const scripts = element(space.subscript ? (space.power ? "msubsup" : "msub") : "msup");
+  scripts.append(base);
+  if (space.subscript) {
+    const sub = element("mi");
+    sub.textContent = space.subscript;
+    scripts.append(sub);
+  }
+  if (space.power) {
+    const sup = element(space.power === "2" ? "mn" : "mi");
+    sup.textContent = space.power;
+    scripts.append(sup);
+  }
+  math.append(scripts);
+  return math;
+}
+
 function definition(item, type) {
   const link = document.createElement("a");
   link.className = "grid-item header " + type;
   link.href = "definitions/" + item.id + ".html";
-  link.textContent = item.label || item.symbol;
   if (item.symbol) {
     link.title = spaceName(item);
-    if (item.subscript) {
-      const sub = document.createElement("sub");
-      sub.textContent = item.subscript;
-      link.append(sub);
-    }
-    if (item.topology) {
-      const power = document.createElement("sup");
-      power.textContent = "ω";
-      link.append(power, document.createElement("br"), " " + item.topology);
-    }
+    link.append(spaceSymbol(item));
+    if (item.topology) link.append(document.createElement("br"), " " + item.topology);
     link.setAttribute("aria-label", link.textContent + " — " + link.title);
+  } else {
+    link.textContent = item.label;
   }
   return link;
 }
@@ -68,12 +89,12 @@ function makeCard(space, property, color) {
   card.className = "card";
   card.setAttribute("aria-label", "Reveal " + topic);
   card.setAttribute("aria-expanded", "false");
-  const front = document.createElement("span");
-  front.className = "front";
   const back = document.createElement("span");
   back.className = "back " + color;
-  back.setAttribute("aria-hidden", "true");
-  card.append(front, back);
+  const answer = document.createElement("span");
+  answer.setAttribute("aria-hidden", "true");
+  answer.textContent = answers[color];
+  back.inert = true;
 
   // Keep the link separate so following it never flips the card.
   const link = document.createElement("a");
@@ -82,17 +103,16 @@ function makeCard(space, property, color) {
   link.href = ["proofs", space.id, property.id, filename].join("/");
   link.textContent = color === "yellow" ? "Explanation" : "Proof";
   link.setAttribute("aria-label", link.textContent + " for " + topic);
-  link.hidden = true;
+  back.append(answer, link);
 
   card.addEventListener("click", () => {
     const shown = card.classList.toggle("flipped");
     card.setAttribute("aria-expanded", String(shown));
-    back.textContent = shown ? answers[color] : "";
+    back.inert = !shown;
     const label = shown ? answers[color] + " — " + topic + ". Hide answer" : "Reveal " + topic;
     card.setAttribute("aria-label", label);
-    link.hidden = !shown;
   });
-  cell.append(card, link);
+  cell.append(card, back);
   return cell;
 }
 

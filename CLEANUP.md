@@ -38,3 +38,9 @@ Reference checks used [Munkres, *Topology*, second edition](https://math.ucr.edu
 ## Remaining scope
 
 The board has 46 yes, 18 no, one open question and five pending cards. The two inactive I₀ pages still need their intended notation confirmed. External CDN availability, the deployed site, other browser engines and a full independent mathematical review remain outside these checks.
+
+## Dev board follow-up
+
+After cleanup commit `e80c2b3`, restored square cells for the whole board, including headers, and typeset the seven column symbols with MathJax and a native MathML fallback. Brightened the three tutorial colors against a dark background for contrast. The answer and proof or explanation link now share one rotating face. The concealed face is inert, so keyboard focus skips its link.
+
+Chrome checks covered all 65 active cards, square dimensions for all 88 grid items at 1280, 768 and 320 pixels, and a paused flip with the proof link visible on the rotating face. Also checked the mobile explanation link and keyboard navigation. No board data or proof paths changed.
