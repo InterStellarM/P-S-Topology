@@ -49,12 +49,6 @@ body {
     color: #0f172a;
 }
 
-.tagline {
-    margin: 6px 0 0;
-    font-size: 1rem;
-    color: #475569;
-}
-
 .title-block blockquote {
     margin: 16px 0 0;
     font-size: 1.1rem;
@@ -103,192 +97,188 @@ body {
     text-decoration: underline;
 }
 
-.grid-section {
-    width: 100%;
-}
-
+/* The board scrolls inside its frame, keeping both axes in view. */
 .grid-wrapper {
-    width: 100%;
+    --label-width: clamp(7rem, 15vw, 11.25rem);
+    --cell-height: clamp(4.75rem, 10vh, 6.25rem);
+    --gap: 6px;
+    --inset: 12px;
     overflow: auto;
-    max-height: calc(120vh - 260px);
-    padding: 16px;
-    box-sizing: border-box;
-    background: rgba(255, 255, 255, 0.9);
+    max-height: max(240px, 80vh);
+    scroll-padding: calc(var(--cell-height) + var(--gap)) 8px
+                    8px calc(var(--label-width) + var(--gap));
+    border: var(--inset) solid white;
+    background: white;
     border-radius: 20px;
     box-shadow: 0 12px 30px rgba(148, 163, 184, 0.25);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    position: relative;
 }
 
-/* Grid Layout */
 .grid-container {
     display: grid;
-    grid-template-columns: repeat(10, 100px);
-    grid-template-rows: repeat(10, 100px);
-    gap: 5px;
-    justify-content: start;
-    align-items: start;
-    margin: 0 auto;
+    min-width: max-content;
+    grid-template-columns: var(--label-width) repeat(var(--spaces), minmax(6.6rem, 1fr));
+    grid-auto-rows: var(--cell-height);
+    gap: var(--gap);
 }
 
-/* Grid Items */
 .grid-item {
-    perspective: 1000px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 16px;
     position: relative;
-    z-index: 0;
+    border-radius: 8px;
+    text-align: center;
+    align-content: center;
 }
 
-/* Header cells */
-.grid-item.header {
+.header, .corner-cell {
     position: sticky;
-    top: 0;
-    z-index: 100;
-    background-color: #2563eb;
+    z-index: 2;
+    background: #2563eb;
     color: white;
-    text-align: center;
     font-weight: bold;
-    border-radius: 8px;
-    width: 100px;
-    height: 100px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-sizing: border-box;
-}
-
-.grid-item.header a {
-    color: inherit;
     text-decoration: none;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    padding: 4px;
+    box-shadow: 0 0 0 var(--gap) white;
 }
 
-.grid-item.col-header {
+.header:hover, .header:focus-visible {
+    text-decoration: underline;
+    background: #1d4ed8;
+}
+
+.col-header {
     top: 0;
-    z-index: 300;
+    font-size: 1.05rem;
 }
 
-.grid-item.row-header {
-    position: sticky;
+.row-header {
     left: 0;
-    top: auto;
-    z-index: 250;
-    background-color: #2563eb;
-    color: white;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
 }
 
-.grid-item.row-header a {
-    color: inherit;
-    text-decoration: none;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-
-.grid-item.corner-cell {
-    position: sticky;
+.corner-cell {
     top: 0;
     left: 0;
-    z-index: 400;
+    z-index: 3;
     background: linear-gradient(135deg, #2563eb, #1e3a8a);
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
 }
 
-.grid-item.corner-cell a {
-    color: white;
-    text-decoration: none;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.gray {
+    color: #475569;
+    background: #e2e8f0;
+    font-size: 0.9rem;
 }
 
-/* Flippable cards */
 .card {
-    width: 100px;
-    height: 100px;
-    position: relative;
-    transform-style: preserve-3d;
-    transition: transform 0.5s;
-    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    perspective: 1000px;
 }
 
-.card.flipped {
+.front, .back {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border-radius: inherit;
+    backface-visibility: hidden;
+    transition: transform 0.35s;
+}
+
+.front {
+    background: white;
+    border: 1px solid #b6c2d2;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.1);
+}
+
+.card:hover .front {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.back, .flipped .front {
     transform: rotateY(180deg);
 }
 
-.card .front {
+.back {
+    padding-bottom: 1.65rem;
+    align-content: center;
+}
+
+.flipped .back {
+    transform: rotateY(0);
+}
+
+.green {
+    background: #bbf7d0;
+    color: #14532d;
+}
+
+.red {
+    background: #fecaca;
+    color: #7f1d1d;
+}
+
+.yellow {
+    background: #fef08a;
+    color: #713f12;
+}
+
+.proof-link {
     position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    background-color: white;
-    color: black;
+    top: calc(50% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 6px 7px;
+    font-size: 0.9rem;
+    color: #0f172a;
+    text-underline-offset: 2px;
 }
 
-.card .frount .gray {
-    background-color: gray;
-    color: black;
+.grid-wrapper :focus-visible, .grid-wrapper:focus-visible {
+    outline: 3px solid #0f172a;
+    outline-offset: 1px;
 }
 
-.card .back {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transform: rotateY(180deg);
+.grid-wrapper .header:focus-visible {
+    outline-color: white;
+    outline-offset: -5px;
 }
 
-.card .back.red {
-    background-color: red;
-    color: white;
+.grid-wrapper .card:focus-visible {
+    outline-offset: -4px;
 }
 
-.card .back.green {
-    background-color: lime;
-    color: white;
+.card:focus-visible .front, .card:focus-visible .back {
+    outline: 3px solid #0f172a;
+    outline-offset: -4px;
 }
 
-.card .back.yellow {
-    background-color: yellow;
-    color: black;
+@media (prefers-reduced-motion: reduce) {
+    .front, .back {
+        transition: none;
+    }
 }
 
-.card .back.gray {
-    background-color: gray;
-    color: black;
-}
+@media (max-width: 600px) {
+    .page-shell {
+        padding: 20px 10px;
+    }
 
-.transparent {
-    background-color: transparent;
-    border: none;
+    .grid-wrapper {
+        --inset: 6px;
+        --gap: 4px;
+    }
+
+    .main-container {
+        gap: 16px;
+    }
 }
 
 .site-footer {
@@ -306,64 +296,48 @@ body {
     text-decoration: underline;
 }
 
-.tutorial-bar {
-    position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: 24px;
-    z-index: 500;
-    display: flex;
-    justify-content: center;
-    pointer-events: none;
-}
-
-.tutorial-inner {
-    max-width: 720px;
-    width: 100%;
-    background: rgba(99, 102, 241, 0.12);
-    border: 1px solid rgba(99, 102, 241, 0.35);
+.tutorial-inner:not([hidden]) {
+    margin-bottom: 16px;
+    border: 1px solid #c7d2fe;
+    background: #eef2ff;
     border-radius: 14px;
     padding: 10px 16px;
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 6px 12px;
     align-items: center;
-    backdrop-filter: blur(6px);
-    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.2);
-    pointer-events: auto;
 }
 
 .tutorial-inner p {
+    flex: 1 1 240px;
     margin: 0;
     font-size: 0.95rem;
-    color: #1f2933;
+    line-height: 1.5;
 }
 
 .color-green {
-    color: lime;
+    color: #166534;
 }
 
 .color-red {
-    color: red;
+    color: #991b1b;
 }
 
 .color-yellow {
-    color: yellow;
+    color: #854d0e;
 }
 
 .tutorial-inner button {
     margin-left: auto;
     background: none;
     border: none;
+    padding: 6px;
     color: #1d4ed8;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     cursor: pointer;
     text-decoration: underline;
 }
 
 .tutorial-inner button:hover {
     color: #1e3a8a;
-}
-
-.tutorial-hidden {
-    display: none;
 }

@@ -1,0 +1,103 @@
+/* Shared by the standalone definition, proof, lemma and theorem pages. */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    max-width: 60rem;
+    margin: 20px auto;
+    padding: 0 clamp(12px, 3vw, 32px);
+    color: #1f2933;
+}
+
+h1 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    line-height: 1.3;
+    color: #0f172a;
+}
+
+a {
+    color: #1d4ed8;
+    text-underline-offset: 0.15em;
+}
+
+em {
+    font-style: normal;
+    font-weight: bold;
+}
+
+.proof em {
+    color: #b91c1c;
+}
+
+.item {
+    margin: 0.25em 0;
+}
+
+.lettered, .paren {
+    list-style: none;
+    padding-left: 0;
+}
+
+.lettered li, .paren li {
+    margin-bottom: 0.75em;
+}
+
+.lettered .label {
+    font-weight: bold;
+    margin-right: 0.4em;
+}
+
+.paren > li::before {
+    content: "(" counter(list-item) ") ";
+}
+
+.line-numbers {
+    padding: 12px;
+    border: 1px solid #ddd;
+    background: #f4f4f4;
+    counter-reset: line;
+    overflow-x: auto;
+}
+
+.line-numbers > div {
+    counter-increment: line;
+    position: relative;
+    padding-left: 2.6em;
+    white-space: pre-line;
+    line-height: 2;
+}
+
+.line-numbers > div::before {
+    content: counter(line);
+    position: absolute;
+    left: 0;
+    width: 1.4em;
+    padding-right: 0.5em;
+    border-right: 1px solid #ccc;
+    text-align: right;
+    color: #526070;
+}
+
+mjx-container {
+    white-space: normal;
+}
+
+mjx-container[display="true"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.4em 0;
+}
+
+@media (max-width: 420px) {
+    .line-numbers {
+        padding: 8px 6px;
+    }
+
+    .line-numbers > div {
+        padding-left: 2em;
+    }
+
+    .line-numbers > div::before {
+        width: 1.2em;
+        padding-right: 0.25em;
+    }
+}

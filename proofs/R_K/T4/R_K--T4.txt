@@ -1,1 +1,3 @@
- <a href="/P-S-Topology/proofs/R_K/T3/R_K--T3.html"> \( \mathbb{R}_l\) is not regular (T3) </a> \( \Rightarrow \mathbb{R}_K \) is not normal (T4).
+In a normal T1 space, a singleton and a disjoint closed set can be separated by disjoint open sets. Thus every normal space is regular under these conventions.
+
+<a href="../T3/R_K--T3.html"> \( \mathbb{R}_K\) is not regular (T3) </a> \( \Rightarrow \mathbb{R}_K \) is not normal (T4).

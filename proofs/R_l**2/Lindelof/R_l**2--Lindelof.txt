@@ -1,13 +1,7 @@
-By definition, \( \mathbb{R}_l^2 \) has a basis of the form \( [a,b) \times [c,d) \).
+In the <a href="../../../definitions/R_l**2.html">Sorgenfrey plane</a> \(X\), consider the line \(A=\{(x,-x):x\in\mathbb{R}\}\). It is closed in the usual plane and therefore closed in the finer topology of \(X\).
 
-Consider the subspace \( A = \{(x,-x) : x \in \mathbb{R}\} \). It is easy to show that \( A \) is closed in \( \mathbb{R}_l^2 \).
+For each \(x\in\mathbb{R}\), take the basic open rectangle \(V_x=[x,x+1)\times[-x,-x+1)\).
 
-\( \Rightarrow \) \( \mathbb{R}_l^2 \setminus A \) is open.
+These rectangles together with \(X\setminus A\) form an open cover. A point \((y,-y)\) in \(V_x\) satisfies \(y\ge x\) and \(-y\ge -x\), forcing \(y=x\).
 
-\(\)
-
-Now consider \( V = \{ V_x = [x, x+1) \times [-x, -x+1) : x \in \mathbb{R} \} \). Then \( \{ \mathbb{R}_l^2 \setminus A \} \cup V \) is an open cover of \( \mathbb{R}_l^2 \).
-
-However, \( V_x \cap A = \{(x,-x)\} \), which means each \( V_x \) intersects \( A \) in at most one point. \( A \) is uncountable \( \Rightarrow \) there is no countable subcover.
-
-\( \Rightarrow \) \( \mathbb{R}_l^2 \) is not Lindelöf.
+Hence \(V_x\) covers only one point of \(A\). Since \(A\) is uncountable, no countable subcollection can cover it. The plane is <em>not</em> <a href="../../../definitions/Lindelof.html">Lindelöf</a>.

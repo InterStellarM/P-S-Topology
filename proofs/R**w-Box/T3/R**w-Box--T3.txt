@@ -1,32 +1,15 @@
-\(1^\circ \text{ ( \( \mathbb{R}^\omega \) with box topology is T1 ) }: \) 
-
-For \( x = (x_1, x_2, x_3 ...) \in \mathbb{R}^\omega \), 
-
+The space is <a href="../../../definitions/T1.html">T1</a>. Each coordinate projection \(\pi_n\) is continuous in the box topology, and each singleton in \(\mathbb{R}\) is closed. Thus the following intersection is closed for every \(x\):
 $$
-\{x\} = \bigcap_{n=1}^{\infty} \pi_n^{-1}\!\big(\{x_n\}\big)
+\{x\}=\bigcap_{n\ge 1}\pi_n^{-1}(\{x_n\}).
 $$
 
-where \( \pi_n \) is the \(n\)-th coordinate projection.
+Given any neighborhood of \(x\), take a basic open box \(U=\prod_n U_n\) containing \(x\) inside that neighborhood.
 
-Each \( \pi_n \) is continuous in the box topology, and \( {x_n} \) is closed in \( \mathbb{R} \); hence \( \pi_n^{-1}(\{x_n\}) \) is closed.
+Since <a href="../../R/T3/R--T3.html">\(\mathbb{R}\) is regular</a>, <a href="../../../lemma/Lemma-31-1.html">Lemma 31.1(a)</a> gives open sets \(V_n\) with \(x_n\in V_n\subseteq\overline{V_n}\subseteq U_n\).
 
-Intersections of closed sets are closed, so \( \{x\} \) is closed.
+Then \(V=\prod_n V_n\) is open and contains \(x\). By <a href="../../../theorems/Thm-19-9.html">Theorem 19.5</a>,
+$$
+\overline{V}=\prod_n\overline{V_n}\subseteq\prod_n U_n=U.
+$$
 
-
-\(  \)
-
-\(2^\circ (\text{ Regularity }) \):
-
-For \( x = (x_1, x_2, x_3 ...) \in \mathbb{R}^\omega \), let \( U = \prod_n U_n \) be a basic open box with \( x \in U \), where \( U_n \) is open and \( x_n \in U_n \) \(\forall n\).
-
-<a href="/P-S-Topology/proofs/R/T3/R--T3.html">\( \mathbb{R} \) is regular</a>, so by <a href="/P-S-Topology/lemma/Lemma-31-1.html">lemma 31.1 (a)</a>, \( \forall n\), \(\exists \) open \( V_n \subseteq \mathbb{R} \) such that \( x_n \in V_n \subseteq \overline{V_n} \subseteq U_n \).
-
-Set \( V = \prod_n V_n \). Then \( V \) is a open box with \( x \in V \).
-
-By <a href="/P-S-Topology/theorems/Thm-19-9.html">theorem 19.9</a>, \( \overline{V} = \overline{\prod_n V_n} = \prod_n{\overline{V_n}} \subseteq \prod_n{U_n} = U \).
-
-\( \Rightarrow x \in V \subseteq \overline{V} \subseteq U \).
-
-\( \Rightarrow \mathbb{R}^\omega \) with box topology is <a href="/P-S-Topology/definitions/T3.html">regular (T3)</a> by <a href="/P-S-Topology/lemma/Lemma-31-1.html">lemma 31.1 (a)</a>.
-
-
+By <a href="../../../lemma/Lemma-31-1.html">Lemma 31.1(a)</a>, the box topology is <a href="../../../definitions/T3.html">regular</a>.

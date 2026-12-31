@@ -1,21 +1,7 @@
-Let \(A,B \subseteq \mathbb{R}_l\) be separated sets. 
+Let \(Y\) be any subspace of \(\mathbb{R}_l\). Singletons are closed in \(Y\) since they are closed in \(\mathbb{R}_l\).
 
-If \(\overline{A} \cap \overline{B} = \varnothing\), we can write \( \overline{A} = [a, b] \), \( \overline{B} = [c, d] \) where \( a < b < c < d \)
+Let \(A,B\) be disjoint closed subsets of \(Y\). For each \(a\in A\), choose \(r_a>a\) so that \([a,r_a)\cap Y\) misses \(B\). For each \(b\in B\), choose \(s_b>b\) so that \([b,s_b)\cap Y\) misses \(A\). These choices are possible by the <a href="../../../definitions/Subspace-Topology.html">subspace topology</a>.
 
-Because <a href="/P-S-Topology/proofs/R_l/T4/R_l--T4.html">\( \mathbb{R}_l \) is normal (T4)</a>,
+If \(a\lt b\), then \(b\in Y\) and \(b\notin[a,r_a)\), so \(r_a\le b\). If \(b\lt a\), then \(s_b\le a\). In either case the two intervals are disjoint.
 
-\( \exists \) disjoint open \( U, V \) such that \( A \subseteq \overline{A} \subseteq U \), \( B \subseteq \overline{B} \subseteq V \).
-
-\(\)
-
-If \(\overline{A} \cap \overline{B} \neq \varnothing\). 
-
-Proved in <a href="/P-S-Topology/theorems/Exercise-32-6.html">Exercise&nbsp;32.6 claim 2</a>, \( A \cap (\overline{A} \cap \overline{B}) = \varnothing \), \( B \cap (\overline{A} \cap \overline{B}) = \varnothing \).
-
-\( \Rightarrow A, B \) can only have form \( \{ (a, b) \) or \( [a, b) \} \) and \( \{ (b, c) \) or \( (b, c] \} \) respectively, where \( a < b < c \)
-
-So \(U = [a-1,b)\) and \(V = [b,c+1)\) are 2 disjoint open sets such that \(A \subseteq U\) and \(B \subseteq V\).
-
-\(\)
-
-\( \Rightarrow \) by <a href="/P-S-Topology/theorems/Exercise-32-6.html">Exercise&nbsp;32.6</a>, \( \mathbb{R}_l \) is completely normal (T5).
+Taking the union of each family of relative neighborhoods gives disjoint open sets in \(Y\) containing \(A\) and \(B\). Thus every subspace is <a href="../../../definitions/T4.html">normal</a>, so \(\mathbb{R}_l\) is <a href="../../../definitions/T5.html">completely normal</a>.

@@ -1,1 +1,3 @@
-<a href="/P-S-Topology/proofs/R**w-Pro/T4/R**w-Pro--T4.html">\( \mathbb{R}^\omega \) with the product topology is normal (T4)</a> \(\Rightarrow\) it is <a href="/P-S-Topology/definitions/T3-5.html">completely regular (T3.5)</a>.
+<a href="../T4/R**w-Pro--T4.html">\( \mathbb{R}^\omega \) with the product topology is normal (T4)</a>.
+
+For any closed set \(A\) and any point \(x\notin A\), the singleton \(\{x\}\) is closed by T1. Urysohn’s lemma gives a continuous function into \([0,1]\) equal to \(1\) at \(x\) and \(0\) on \(A\). This is <a href="../../../definitions/T3-5.html">complete regularity</a>.

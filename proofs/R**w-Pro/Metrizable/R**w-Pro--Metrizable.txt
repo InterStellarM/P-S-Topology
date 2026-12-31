@@ -1,1 +1,16 @@
-By <a href="/P-S-Topology/theorems/Thm-20-3.html">Theorem&nbsp;20.3</a>, \( \mathbb{R}^\omega \) with the product topology is <a href="/P-S-Topology/definitions/Metrizable.html">metrizable</a>.
+For real sequences \(x,y\), use the metric from Munkres, Theorem 20.5,
+$$
+D(x,y)=\sup_{n\ge 1}\frac{\min\{|x_n-y_n|,1\}}{n}.
+$$
+
+Each coordinate distance is a <a href="../../../definitions/Metric.html">metric</a> on \(\mathbb{R}\) after truncation at \(1\) and division by \(n\). The supremum is finite, symmetric and nonnegative. It vanishes exactly when all coordinates agree. Taking suprema of the coordinate triangle inequalities gives the triangle inequality for \(D\).
+
+Given a <a href="../../../definitions/R**w-Pro.html">basic product neighborhood</a> of \(x\), only finitely many coordinates are restricted. For each such \(n\), choose \(0\lt r_n\lt 1\) so that \((x_n-r_n,x_n+r_n)\) lies in the allowed open set.
+
+Choose \(\delta>0\) smaller than every one of the finitely many \(r_n/n\). Then \(D(x,y)\lt\delta\) puts \(y\) in this product neighborhood.
+
+Conversely, for a ball \(B_D(x,\varepsilon)\), choose \(N\) with \(1/N\lt\varepsilon\). Restrict just the first \(N\) coordinates by requiring \(|x_n-y_n|\lt\varepsilon/2\).
+
+The first \(N\) terms in the supremum are at most \(\varepsilon/2\), and every later term is at most \(1/N\). This basic product neighborhood lies in the ball.
+
+Thus the two topologies agree, proving that the countable product is <a href="../../../definitions/Metrizable.html">metrizable</a>.

@@ -1,11 +1,7 @@
-\( \forall x \in \mathbb{R}_l \),  let \( \mathcal{B} = \{[x, x + \frac{1}{n}) : n \in  \mathbb{Z}^+ \} \)
+Fix \(x\in\mathbb{R}_l\). The family of intervals \([x,x+1/n)\) for positive integers \(n\) is a countable collection of open neighborhoods of \(x\).
 
-\( \mathcal{B} \) is a countable collection of neighborhoods of \( x \).
+By the <a href="../../../definitions/R_l.html">definition of the lower limit topology</a>, every open neighborhood \(U\) of \(x\) contains a basic interval \([a,b)\) with \(a\le x\lt b\).
 
-In \( \mathbb{R}_l \), basis elements containing \( x \) have the form \( U = (a, b) \text{, } a < x < b \text{  or  } U = [a, b)\text{, } a \leq x < b\).
+Choose \(n\) so large that \(1/n\lt b-x\). Then \(x\in[x,x+1/n)\subseteq [a,b)\subseteq U\).
 
-For either cases, by Archimedean property, \( \exists N \in \mathbb{Z}^+ \) such that \( \frac{1}{N} < b-x \)
-
-\( \implies [x, x + \frac{1}{N}) \in \mathcal{B} \text{ and }  [x, x + \frac{1}{N}) \subseteq U \)
-
-\( \implies \mathbb{R}_l \text{ is first-countable.} \) 
+Thus the intervals form a countable neighborhood basis at \(x\). Since \(x\) was arbitrary, the space is <a href="../../../definitions/1st-Countable.html">first-countable</a>.

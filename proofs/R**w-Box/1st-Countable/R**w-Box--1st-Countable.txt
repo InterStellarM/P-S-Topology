@@ -1,3 +1,5 @@
-Proof is the same as <a href="/P-S-Topology/proofs/R**w-Box/Metrizable/R**w-Box--Metrizable.html">\( \mathbb{R}^w \) with box topology is not metrizable</a>.
+In a <a href="../../../definitions/1st-Countable.html">first-countable space</a>, each point of the closure of a set is the limit of a sequence in that set. See the comment on the <a href="../../../lemma/Lemma-21-2.html">sequence lemma</a>.
 
-A space doesn't satisfies the sequence lemma (b) is not first-countable. See comment of <a href="/P-S-Topology/lemma/Lemma-21-2.html">sequence lemma</a>, 
+In the box topology the zero sequence lies in the closure of \((0,\infty)^\omega\), but no sequence of elements of this set converges to zero. The <a href="../Metrizable/R**w-Box--Metrizable.html">diagonal argument in the nonmetrizability proof</a> establishes both claims.
+
+Thus the box topology is <em>not</em> first-countable.

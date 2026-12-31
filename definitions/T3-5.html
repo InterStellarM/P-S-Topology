@@ -4,30 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Completely Regular Definition</title>
-    <!-- Include MathJax -->
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        margin: 20px;
-        line-height: 1.6;
-      }
-
-      em {
-        font-weight: bold;
-        font-style: normal;
-      }
-    </style>
+    <link rel="stylesheet" href="../article.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
   </head>
   <body>
-    <h1>Completely Regular (T3.5)</h1>
-    <p><em>Definition: </em> A space \(X\) is completely regular if:<br>
-      1. It is <a href="T1.html">T1 </a>  <br>
-      2. \(\forall x_0 \in X\), closed \(A\subseteq X\) such that \(x_0\not\in A\),
-        \(\exists\) a continuous function \(f:X\rightarrow[0,1]\) such that \(f(x_0)=1\),
-        \(f\equiv 0\) on \(A\).
-    </p>
-    <!-- <p>And here is an example of block LaTeX:</p>
-    <div>$$ \int_{a}^{b} x^2 \, dx = \frac{b^3}{3} - \frac{a^3}{3} $$</div> -->
+    <nav><a href="../index.html">← Topology Jeopardy</a></nav>
+    <main>
+      <h1>Completely Regular (T3.5)</h1>
+      <p>
+        A space \(X\) is <em>completely regular (T3.5)</em> if it is
+        <a href="T1.html">T1</a> and for each closed set \(A\) and point
+        \(x\notin A\), there is a continuous function \(f:X\to[0,1]\)
+        with \(f(x)=1\) and \(f(a)=0\) for every \(a\in A\).
+      </p>
+    </main>
   </body>
 </html>

@@ -1,1 +1,3 @@
- <a href="/P-S-Topology/proofs/R_l/T4/R_l--T4.html"> \( \mathbb{R}_l\) is normal (T4) </a> \( \Rightarrow \mathbb{R}_l \) is Hausdorff (T2).
+<a href="../T4/R_l--T4.html">\( \mathbb{R}_l\) is normal (T4)</a>.
+
+Any two distinct points form disjoint singleton sets. These sets are closed by T1, so normality gives disjoint open neighborhoods. This proves the <a href="../../../definitions/T2.html">Hausdorff property</a>.

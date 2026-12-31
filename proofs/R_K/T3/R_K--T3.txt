@@ -1,15 +1,9 @@
-<b>Claim:</b> K is closed in \(\mathbb{R}_K \).
+Let \(K=\{1/n:n=1,2,\ldots\}\). Its complement is open in the <a href="../../../definitions/R_K.html">K-topology</a> because every \(x\notin K\) belongs to the basic open set \((x-1,x+1)\setminus K\) contained in the complement. Thus \(K\) is closed and \(0\notin K\).
 
-<b>Proof:</b> \( \mathbb{R} \setminus K \) can be written as \( ((- \infty, \frac{1}{2} ) \setminus K) \cap (\frac{1}{2}, \infty) \), which is open \( \Rightarrow \) K is closed in \( \mathbb{R}_K \).
+Let \(U,V\) be any open sets containing \(0\) and \(K\), respectively. Choose \(\varepsilon>0\) with \((-\varepsilon,\varepsilon)\setminus K\subseteq U\).
 
-\(  \)
+Take \(n\) large enough that \(1/n\lt\varepsilon\). Since \(1/n\in K\), a basic neighborhood of \(1/n\) inside \(V\) must be an ordinary interval \((c,d)\).
 
-Then prove by contradiction: Suppose there exists disjoint open sets U, V containing 0 and K, respectively. 
+The intersection \((c,d)\cap(-\varepsilon,\varepsilon)\) is an open interval containing \(1/n\). It contains an irrational point, which lies outside \(K\) and hence belongs to both \(U\) and \(V\).
 
-By <a href="/P-S-Topology/definitions/Basis.html">definition of basis</a>, there is a <a href="/P-S-Topology/definitions/R_K.html">basis element of \(\mathbb{R}_K\)</a>, B, such that \(0 \in B \subseteq U\).
-
-B must have the form \( (a,b)\setminus K \), otherwise by Archimedean property, \( \exists \) N large enough such that \( \frac{1}{N} < b \Rightarrow \frac{1}{N} \in (a, b)\) which means U intersects with K.
-
-Then we choose n large enough such that \( \frac{1}{n} \in (a, b) \). For the same reason as 0, there is a basis element of \(\mathbb{R}_K\), B', such that such that \( \frac{1}{n} \in B' \subseteq V\), and B' has the form (c, d).
-
-Therefore \( c < \frac{1}{n} < b \). Then we choose \( z < \frac{1}{n}\) \( c > \text{max} \{c, \frac{1}{n+1} \} \). So z belongs to both B and B', which means z belongs to both U and V. \( \Rightarrow\Leftarrow \)
+The point \(0\) and the closed set \(K\) cannot be separated by disjoint open sets, so \(\mathbb{R}_K\) is <em>not</em> <a href="../../../definitions/T3.html">regular</a>.

@@ -4,120 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lemma 21.2</title>
-    <!-- Include MathJax -->
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        margin: 20px;
-        line-height: 1.6;
-      }
-      em {
-        font-weight: bold;
-      }
-      .lettered {
-        list-style: none;
-        padding-left: 0;
-      }
-      .lettered li {
-        margin-bottom: 0.75em;
-      }
-      .lettered li .label {
-        font-weight: bold;
-        margin-right: 0.4em;
-      }
-      .line-numbers {
-        background-color: #f4f4f4;
-        padding: 10px;
-        border: 1px solid #ddd;
-        overflow-x: auto;
-        line-height: 2;
-        counter-reset: line;
-      }
-      .line-numbers > div {
-        display: block;
-        counter-increment: line;
-        position: relative;
-        padding-left: 3em;
-        white-space: pre-wrap;
-      }
-      .line-numbers > div:before {
-        content: counter(line);
-        position: absolute;
-        left: 0;
-        color: #888;
-        background: #f4f4f4;
-        padding: 0 0.5em;
-        text-align: right;
-        width: 1em;
-        border-right: 1px solid #ddd;
-      }
-      .MathJax_Display {
-        margin-top: 0.3em !important;
-        margin-bottom: 0.3em !important;
-      }
-    </style>
+    <link rel="stylesheet" href="../article.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
   </head>
   <body>
-    <h1>Lemma 21.2 (Sequence Lemma)</h1>
-    <p>Let \(X\) be a topological space and let \(A \subseteq X\).</p>
-    <ol class="lettered">
-      <li>
-        <span class="label">(a)</span>If there is a sequence of points of \(A\)
-        converging to \(x\), then \(x \in \overline{A}\).
-      </li>
-      <li>
-        <span class="label">(b)</span>Conversely, if \(X\) is
-        <a href="/P-S-Topology/definitions/Metrizable.html">metrizable</a> and
-        \(x \in \overline{A}\), then there exists a sequence of points of \(A\)
-        converging to \(x\).
-      </li>
-    </ol>
-    <h2><b>Proof.</b></h2>
-    <div class="line-numbers" id="Lemma-21-2"></div>
-    <p></p>
+    <nav><a href="../index.html">← Topology Jeopardy</a></nav>
+    <main>
+      <h1>Lemma 21.2 (Sequence Lemma)</h1>
+      <p>Let \(X\) be a topological space and let \(A \subseteq X\).</p>
+      <ol class="lettered">
+        <li>
+          <span class="label">(a)</span>If there is a sequence of points of \(A\)
+          converging to \(x\), then \(x \in \overline{A}\).
+        </li>
+        <li>
+          <span class="label">(b)</span>Conversely, if \(X\) is
+          <a href="../definitions/Metrizable.html">metrizable</a> and
+          \(x \in \overline{A}\), then there exists a sequence of points of \(A\)
+          converging to \(x\).
+        </li>
+      </ol>
+      <h2>Proof</h2>
+      <div class="line-numbers" id="Lemma-21-2">
+        <a href="Lemma-21-2.txt">Open proof text</a>
+      </div>
 
-    <h2><b>Comment:</b></h2>
-    <p>
-      For (b), the only thing used from metric is a countable neighborhood base
-      at \(x\): the balls \( B(x, \frac{1}{n}) \).
-    </p>
-    <p>
-      Therefore exactly the same argument works in any
-      <a href="/P-S-Topology/definitions/1st-Countable.html">first-countable</a>
-      space:
-    </p>
-    <p>
-      If \(X\) is first-countable and \( x \in \bar{A} \), then \( \exists \) a
-      sequence \( (x_n) \subseteq A \) with \(x_n \to x\).
-    </p>
-
-    <script>
-      // Fetch LaTeX content from an external file
-      fetch("Lemma-21-2.txt")
-        .then((response) => response.text())
-        .then((data) => {
-          const latexContainer = document.getElementById("Lemma-21-2");
-
-          const blocks = data.split(/\n\s*\n/);
-
-          blocks.forEach((block) => {
-            const div = document.createElement("div");
-
-            if (block.trim().startsWith("$$") && block.trim().endsWith("$$")) {
-              div.innerHTML = block.trim();
-            } else {
-              div.innerHTML = block.replace(/\n/g, "<br>");
-            }
-
-            latexContainer.appendChild(div);
-          });
-
-          MathJax.typesetPromise();
-        })
-        .catch((error) =>
-          console.error("Error fetching LaTeX content:", error)
-        );
-    </script>
+      <h2>Why first countability suffices</h2>
+      <p>
+        In a <a href="../definitions/1st-Countable.html">first-countable space</a>,
+        take a countable neighborhood basis \(U_1,U_2,\ldots\) at \(x\).
+        Replace the metric balls in (b) by the decreasing neighborhoods
+        \(V_n=U_1\cap\cdots\cap U_n\).
+      </p>
+      <p>
+        If \(x\in\overline{A}\), choose \(x_n\in A\cap V_n\).
+        Every neighborhood of \(x\) contains some \(U_k\), and therefore
+        contains \(x_n\) for all \(n\ge k\). This proves \(x_n\to x\).
+      </p>
+    </main>
+    <script defer src="../proof.js"></script>
   </body>
 </html>

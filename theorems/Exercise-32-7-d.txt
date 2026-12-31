@@ -1,9 +1,5 @@
-1. By <a href="/P-S-Topology/theorems/Thm-32-2.html">Theorem&nbsp;32.2</a>, every metrizable space is <a href="/P-S-Topology/definitions/T4.html">normal (T4)</a>.
+Let \(X\) be metrizable and let \(Y\subseteq X\) have the subspace topology.
 
-2. Because <a href="/P-S-Topology/proofs/general/Metrizable/General--Subspace-Metrizable.html">every subspace of a metrizable space is metrizable</a>, applying <a href="/P-S-Topology/theorems/Thm-32-2.html">Theorem&nbsp;32.2</a> to each subspace shows it is <a href="/P-S-Topology/definitions/T4.html">normal</a>.
+Since <a href="../proofs/general/Metrizable/General--Subspace-Metrizable.html">every subspace of a metrizable space is metrizable</a>, \(Y\) is metrizable. By <a href="Thm-32-2.html">Theorem 32.2</a>, \(Y\) is <a href="../definitions/T4.html">normal</a>.
 
-    \( \Rightarrow \) every subspace of a metrizable space is normal (T4).
-
-\(\)
-
-\( \Rightarrow \) A metrizable space is completely normal (T5)
+This holds for every subspace, including \(X\) itself. Thus \(X\) is <a href="../definitions/T5.html">completely normal</a>.

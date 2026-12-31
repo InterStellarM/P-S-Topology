@@ -1,0 +1,5 @@
+The set \(\mathbb{Q}\) is countable. Every nonempty open set in the <a href="../../../definitions/R_l.html">lower limit topology</a> contains a basic interval \([a,b)\) with \(a\lt b\).
+
+There is a rational number strictly between \(a\) and \(b\). Thus every such open set meets \(\mathbb{Q}\).
+
+It follows that \(\mathbb{Q}\) is dense in \(\mathbb{R}_l\), so the space is <a href="../../../definitions/Separable.html">separable</a>.

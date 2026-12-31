@@ -1,118 +1,128 @@
-// Specify the number of rows and columns for the grid
-const numRows = 17;
-const numCols = 8;
+// IDs match the existing definition and proof filenames.
+const spaces = [
+  { id: "R", symbol: "ℝ", name: "Real line" },
+  { id: "R_l", symbol: "ℝₗ", name: "Sorgenfrey line" },
+  { id: "R_l**2", symbol: "ℝₗ²", name: "Sorgenfrey plane" },
+  { id: "R_K", symbol: "ℝ", subscript: "K", name: "K-topology" },
+  { id: "R**w-Pro", symbol: "ℝ", topology: "Product" },
+  { id: "R**w-Uni", symbol: "ℝ", topology: "Uniform" },
+  { id: "R**w-Box", symbol: "ℝ", topology: "Box" },
+];
 
-// List of possible back colors
-const colors = ['red', 'green', 'yellow', 'gray'];
+// One result per space in the order above. Gray means no proof is available.
+const properties = [
+  //                                                                 R        R_l      R_l²     R_K      Product  Uniform  Box
+  { id: "1st-Countable", label: "1st countable",             cells: ["green", "green", "green", "green", "green", "green", "red"] },
+  { id: "2nd-Countable", label: "2nd countable",             cells: ["green", "red",   "red",   "green", "green", "red",   "red"] },
+  { id: "Separable",     label: "Separable",                 cells: ["green", "green", "gray",  "green", "green", "red",   "gray"] },
+  { id: "Lindelof",      label: "Lindelöf",                  cells: ["green", "green", "red",   "green", "green", "red",   "gray"] },
+  { id: "T2",            label: "Hausdorff (T2)",            cells: ["green", "green", "green", "green", "green", "green", "green"] },
+  { id: "T3",            label: "Regular (T3)",              cells: ["green", "green", "green", "red",   "green", "green", "green"] },
+  { id: "T3-5",          label: "Completely regular (T3.5)", cells: ["green", "green", "green", "red",   "green", "green", "gray"] },
+  { id: "T4",            label: "Normal (T4)",               cells: ["green", "green", "red",   "red",   "green", "green", "yellow"] },
+  { id: "T5",            label: "Completely normal (T5)",    cells: ["green", "green", "red",   "red",   "green", "green", "gray"] },
+  { id: "Metrizable",    label: "Metrizable",                cells: ["green", "red",   "red",   "red",   "green", "green", "red"] },
+];
 
-const colHeaders = ["R", "R_l", "R_l**2", "R_K", "R**w-Pro", "R**w-Uni", "R**w-Box", "R**J-Pro", "R**J-Box", "I_0", "I_0**2"]
-const rowHeaders = ["1st-Countable", "2nd-Countable", "Separable", "Lindelof", "T2", "T3", "T3-5", "T4", "T5", "Metrizable", "Connected", "P-Connected", "Compact", "LP-Compact", "SQ-Compact", "LC-Compact"]
+const answers = { green: "Yes", red: "No", yellow: "Unknown" };
 
-// Define grid data for headers, row labels, and cell colors
-const gridData = {
-    headers: ["", "\\(\\mathbb{R}\\)","\\(\\mathbb{R}_l\\)", "\\(\\mathbb{R}_l^2\\)", "\\(\\mathbb{R}_K\\)", "\\(\\mathbb{R}^\\omega\\)" + "Product", "\\(\\mathbb{R}^\\omega\\) Uniform", "\\(\\mathbb{R}^\\omega\\) Box", "\\(\\mathbb{R}^J\\) Product", "\\(\\mathbb{R}^J\\) Box", "\\(I_0\\)", "\\(I_0^2\\)"],
-    rows: [
-        //                                              R        R_l      R_l^2    R_K      w-pro    w-uni    w-box     J-pro    J-box    I_0      I_0^2
-        { label: "1st countable",               cells: ["green", "green", "green", "green", "green", "green", "red",    "gray", "gray",   "gray",  "green"] },
-        { label: "2nd countable",               cells: ["green", "red",   "red",   "green", "green", "red",   "red",    "gray", "gray",   "gray",  "red"] },
-        { label: "Separable",                   cells: ["green", "gray", "gray", "green", "green", "red",   "gray",    "gray", "gray",   "gray",  "red"] },
-        { label: "Lindelöf",                    cells: ["green", "green", "red",   "green", "green", "red",   "gray",    "gray", "gray",   "gray",  "green"] },
-        { label: "Hausdorff (T2)",              cells: ["green", "green", "green", "green", "green", "green", "green",  "gray", "green",  "gray",  "gray"] },
-        { label: "Regular (T3)",                cells: ["green", "green", "green", "red",   "green", "green", "green",  "gray", "green",  "gray",  "gray"] },
-        { label: "Completely Regular (T3.5)",   cells: ["green", "green", "green", "red",   "green", "green", "gray",  "gray", "green",  "gray",  "gray"] },
-        { label: "Normal (T4)",                 cells: ["green", "green", "red",   "red",   "green", "green", "yellow", "gray", "gray",   "gray",  "gray"] },
-        { label: "Completely Normal (T5)",      cells: ["green", "green", "red",   "red",   "green",  "green",  "gray",   "gray", "gray",   "gray",  "gray"] },
-        { label: "Metrizable",                  cells: ["green", "red",   "red",   "red",   "green", "green", "red",    "red",  "red",    "gray",  "red"] },
-        // { label: "Connected",                   cells: ["gray",  "green", "red",   "gray",  "green", "green", "red",   "red",    "gray", "gray",   "gray",  "green"] },
-        // { label: "Path connected",              cells: ["gray",  "green", "red",   "gray",  "red",   "gray",  "red",   "red",    "gray", "gray",   "gray",  "red"] },
-        // { label: "Compact",                     cells: ["gray",  "red",   "red",   "red",   "red",   "red",   "gray",  "red",    "gray", "gray",   "green", "green"] },
-        // { label: "Limit point compact",         cells: ["gray",  "red",   "red",   "gray",  "gray",  "gray",  "gray",  "gray",   "gray", "gray",   "gray",  "gray"] },
-        // { label: "Sequentially compact",        cells: ["gray",  "red",   "gray",  "gray",  "gray",  "gray",  "gray",  "gray",   "gray", "gray",   "gray",  "green"] },
-        // { label: "Locally compact",             cells: ["red",   "green", "red",   "gray",  "red",   "gray",  "gray",  "gray",   "gray", "gray",   "gray",  "gray"] }
-    ],
-};
+function spaceName(space) {
+  return space.name || "Real sequences, " + space.topology.toLowerCase() + " topology";
+}
 
-
-// Reference the grid container
-const gridContainer = document.querySelector('.grid-container');
-
-// Update CSS grid-template-columns dynamically
-gridContainer.style.gridTemplateColumns = `repeat(${numCols}, 100px)`;
-
-// Generate the grid
-for (let i = 0; i < numRows; i++) {
-    for (let j = 0; j < numCols; j++) {
-        const gridItem = document.createElement('div');
-        gridItem.classList.add('grid-item');
-
-        // Top-left corner cell (empty)
-        if (i === 0 && j === 0) {
-            gridItem.classList.add('transparent', 'corner-cell');
-            gridItem.innerHTML = ''; // Keep it empty
-        }
-        // Header cells (first row)
-        else if (i === 0) {
-            gridItem.classList.add('header', 'col-header');
-            // gridItem.innerHTML = gridData.headers[j]; // Set header content
-            gridItem.innerHTML = `
-                <a href="definitions/${colHeaders[j-1]}.html" style="color: inherit; text-decoration: none;">${gridData.headers[j]}</a>
-            `;
-        }
-        // Row labels (first column)
-        else if (j === 0) {
-            gridItem.classList.add('header', 'row-header');
-            // gridItem.innerHTML = gridData.rows[i - 1].label; // Set row label
-            gridItem.innerHTML = `
-                <a href="definitions/${rowHeaders[i - 1]}.html" style="color: inherit; text-decoration: none;">${gridData.rows[i - 1].label}</a>
-            `;
-        }
-        // Data cells
-        else {
-            const color = gridData.rows[i - 1].cells[j - 1]; // Get color from gridData
-
-            if (color === colors[3]){
-                gridItem.innerHTML = `
-                <div class="front gray"></div>
-                `
-            } else if(color === colors[2]){
-                const proofPath = `proofs/${colHeaders[j-1]}/${rowHeaders[i - 1]}/${colHeaders[j-1]}--${rowHeaders[i - 1]}.html`;
-                gridItem.innerHTML = `
-                <div class="card" onclick="flipCard(this)">
-                    <!-- <div class="front">\\(a_{${i}${j}}\\)</div> -->
-                    <div class="front"></div>
-                    <div class="back ${color}">
-                        <a href="${proofPath}" style="color: inherit; text-decoration: none;">explanation</a>
-                    </div>
-                </div>
-            `;
-            } else{
-                // const dash = "--"
-                const proofPath = `proofs/${colHeaders[j-1]}/${rowHeaders[i - 1]}/${colHeaders[j-1]}--${rowHeaders[i - 1]}.html`;
-                gridItem.innerHTML = `
-                <div class="card" onclick="flipCard(this)">
-                    <!-- <div class="front">\\(a_{${i}${j}}\\)</div> -->
-                    <div class="front"></div>
-                    <div class="back ${color}">
-                        <a href="${proofPath}" style="color: inherit; text-decoration: none;">proof</a>
-                    </div>
-                </div>
-            `;
-            }
-// <a href="proofs/${colHeaders[j-1]}/${rowHeaders[i - 1]}/${colHeaders[j-1]}--${rowHeaders[i - 1]}.html" style="color: inherit; text-decoration: none;">proof</a>
-
-        }
-
-        // Add the grid item to the container
-        gridContainer.appendChild(gridItem);
+function definition(item, type) {
+  const link = document.createElement("a");
+  link.className = "grid-item header " + type;
+  link.href = "definitions/" + item.id + ".html";
+  link.textContent = item.label || item.symbol;
+  if (item.symbol) {
+    link.title = spaceName(item);
+    if (item.subscript) {
+      const sub = document.createElement("sub");
+      sub.textContent = item.subscript;
+      link.append(sub);
     }
+    if (item.topology) {
+      const power = document.createElement("sup");
+      power.textContent = "ω";
+      link.append(power, document.createElement("br"), " " + item.topology);
+    }
+    link.setAttribute("aria-label", link.textContent + " — " + link.title);
+  }
+  return link;
 }
 
+function makeCard(space, property, color) {
+  const cell = document.createElement("div");
+  const topic = spaceName(space) + " — " + property.label;
+  cell.className = "grid-item";
+  if (!Object.hasOwn(answers, color)) {
+    cell.classList.add("gray");
+    cell.textContent = "Pending";
+    cell.title = topic + " — proof pending";
+    return cell;
+  }
 
-MathJax.typeset();
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "card";
+  card.setAttribute("aria-label", "Reveal " + topic);
+  card.setAttribute("aria-expanded", "false");
+  const front = document.createElement("span");
+  front.className = "front";
+  const back = document.createElement("span");
+  back.className = "back " + color;
+  back.setAttribute("aria-hidden", "true");
+  card.append(front, back);
 
-// Flip card functionality
-function flipCard(cardElement) {
-    const card = cardElement.closest('.card');
-    card.classList.toggle('flipped');
-    MathJax.typeset(); // Re-render MathJax expressions after flipping
+  // Keep the link separate so following it never flips the card.
+  const link = document.createElement("a");
+  link.className = "proof-link";
+  const filename = space.id + "--" + property.id + ".html";
+  link.href = ["proofs", space.id, property.id, filename].join("/");
+  link.textContent = color === "yellow" ? "Explanation" : "Proof";
+  link.setAttribute("aria-label", link.textContent + " for " + topic);
+  link.hidden = true;
+
+  card.addEventListener("click", () => {
+    const shown = card.classList.toggle("flipped");
+    card.setAttribute("aria-expanded", String(shown));
+    back.textContent = shown ? answers[color] : "";
+    const label = shown ? answers[color] + " — " + topic + ". Hide answer" : "Reveal " + topic;
+    card.setAttribute("aria-label", label);
+    link.hidden = !shown;
+  });
+  cell.append(card, link);
+  return cell;
 }
+
+const grid = document.querySelector(".grid-container");
+grid.style.setProperty("--spaces", spaces.length);
+for (const space of spaces) {
+  grid.append(definition(space, "col-header"));
+}
+for (const property of properties) {
+  if (property.cells.length !== spaces.length) {
+    console.warn("Expected one result per space for " + property.id);
+  }
+  grid.append(definition(property, "row-header"));
+  spaces.forEach((space, index) => {
+    grid.append(makeCard(space, property, property.cells[index]));
+  });
+}
+
+const tutorial = document.getElementById("tutorial-bar");
+const storageKey = "topology-jeopardy-tutorial-dismissed";
+try {
+  tutorial.hidden = localStorage.getItem(storageKey) === "1";
+} catch {
+  // Some browsers disable storage, especially when opening a local file.
+}
+document.getElementById("tutorial-dismiss").addEventListener("click", () => {
+  tutorial.hidden = true;
+  try {
+    localStorage.setItem(storageKey, "1");
+  } catch {
+    // Dismissal still works for this page.
+  }
+});

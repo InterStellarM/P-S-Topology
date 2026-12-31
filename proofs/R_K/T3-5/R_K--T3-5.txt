@@ -1,1 +1,3 @@
- <a href="/P-S-Topology/proofs/R_K/T3/R_K--T3.html"> \( \mathbb{R}_l\) is not regular (T3) </a> \( \Rightarrow \mathbb{R}_K \) is not completely regular (T3.5).
+Complete regularity implies regularity. For a separating function \(f\) taking value \(1\) at a point and \(0\) on a closed set, the sets where \(f>1/2\) and \(f\lt 1/2\) provide disjoint open neighborhoods.
+
+<a href="../T3/R_K--T3.html"> \( \mathbb{R}_K\) is not regular (T3) </a> \( \Rightarrow \mathbb{R}_K \) is not completely regular (T3.5).

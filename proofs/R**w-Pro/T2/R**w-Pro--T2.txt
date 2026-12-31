@@ -1,1 +1,3 @@
-<a href="/P-S-Topology/proofs/R**w-Pro/T4/R**w-Pro--T4.html">\( \mathbb{R}^\omega \) with the product topology is normal (T4)</a>\(\Rightarrow\) it is <a href="/P-S-Topology/definitions/T2.html">Hausdorff (T2)</a>.
+<a href="../T4/R**w-Pro--T4.html">\( \mathbb{R}^\omega \) with the product topology is normal (T4)</a>.
+
+Any two distinct points form disjoint singleton sets. These sets are closed by T1, so normality gives disjoint open neighborhoods. This proves the <a href="../../../definitions/T2.html">Hausdorff property</a>.

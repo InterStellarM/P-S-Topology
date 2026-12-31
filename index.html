@@ -4,11 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Topology Jeopardy</title>
-    <link rel="stylesheet" href="styles.css?v=20240320" />
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"
-      async
-    ></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
     <!-- Google tag (gtag.js) -->
     <script
       async
@@ -30,7 +27,6 @@
         <header class="page-header">
           <div class="title-block">
             <h1>Topology Jeopardy</h1>
-            <!-- <p class="tagline">Flip through classic spaces and their properties.</p> -->
             <blockquote>
               “We are finite creatures, but we are approaching our limits when
               we try to understand uncountable infinity.”
@@ -40,76 +36,41 @@
           <aside class="definition-card">
             <h2>Definition of topology</h2>
             <p>
-              A topology on a set \(X\) is a collection \(\mathcal{T}\) of
-              subsets of \(X\) that contains \(\varnothing\) and \(X\), is open
-              under arbitrary unions and under finite intersections.
+              A topology on a set <var>X</var> is a collection <var>𝒯</var> of
+              subsets of <var>X</var> that contains ∅ and <var>X</var> and is
+              closed under arbitrary unions and finite intersections.
             </p>
-            <a
-              class="definition-link"
-              href="/P-S-Topology/definitions/Topology.html"
-              >Read the full definition</a
-            >
+            <a class="definition-link" href="definitions/Topology.html">
+              Read the full definition
+            </a>
           </aside>
         </header>
 
-        <section class="grid-section">
-          <div class="grid-wrapper">
+        <main>
+          <aside class="tutorial-inner" id="tutorial-bar" aria-label="How to play">
+            <p>
+              Choose a white card to reveal the answer, then open its proof.
+              <strong class="color-green">Green</strong> means yes,
+              <strong class="color-red">red</strong> means no, and
+              <strong class="color-yellow">yellow</strong> marks an open question.
+              Gray cards are pending. Blue headers link to definitions.
+            </p>
+            <button id="tutorial-dismiss" type="button">Dismiss</button>
+          </aside>
+
+          <noscript>Enable JavaScript to use the board.</noscript>
+          <div class="grid-wrapper" role="region" aria-label="Topology board" tabindex="0">
             <div class="grid-container">
-              <script src="script.js?v=20240320"></script>
+              <div class="grid-item corner-cell" aria-hidden="true"></div>
             </div>
           </div>
-        </section>
+        </main>
 
         <footer class="site-footer">
-          <!-- © Jarvis Zhang &amp; Joyce Zhuang &bull; Spot an error or have
-          feedback? -->
           © Jarvis Zhang &bull; Spot an error or have feedback?
           <a href="mailto:pstopology@gmail.com">pstopology@gmail.com</a>
         </footer>
       </div>
     </div>
-
-    <div class="tutorial-bar" id="tutorial-bar">
-      <div class="tutorial-inner">
-        <p>
-          Click a white card to flip.
-          <strong class="color-green">Green</strong> = holds,
-          <strong class="color-red">Red</strong> = doesn’t hold,
-          <strong class="color-yellow">Yellow</strong> = unknown. Click
-          <em>Proof</em> on a flipped card for details. Click a blue card to see
-          definition of the term.
-        </p>
-        <button id="tutorial-dismiss" type="button">Dismiss</button>
-      </div>
-    </div>
-
-    <script>
-      (function () {
-        const BAR_ID = "tutorial-bar";
-        const STORAGE_KEY = "topology-jeopardy-tutorial-dismissed";
-
-        const bar = document.getElementById(BAR_ID);
-        if (!bar) return;
-
-        try {
-          if (localStorage.getItem(STORAGE_KEY) === "1") {
-            bar.remove();
-            return;
-          }
-        } catch (err) {
-          // ignore storage errors
-        }
-
-        const dismissButton = document.getElementById("tutorial-dismiss");
-        if (dismissButton) {
-          dismissButton.addEventListener("click", () => {
-            bar.classList.add("tutorial-hidden");
-            try {
-              localStorage.setItem(STORAGE_KEY, "1");
-            } catch (err) {}
-          });
-        }
-      })();
-    </script>
   </body>
 </html>

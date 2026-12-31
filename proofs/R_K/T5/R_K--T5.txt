@@ -1,1 +1,1 @@
- <a href="/P-S-Topology/proofs/R_K/T3/R_K--T3.html"> \( \mathbb{R}_l\) is not regular (T3) </a> \( \Rightarrow \mathbb{R}_K \) is not completely normal (T5).
+Every completely normal space is normal, but <a href="../T4/R_K--T4.html">\(\mathbb{R}_K\) is not normal</a>.
